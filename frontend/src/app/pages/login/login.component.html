@@ -1,0 +1,24 @@
+<div class="container vh-100">
+    <div class="row h-100 justify-content-center align-items-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 d-flex justify-content-center">
+      <div class="card shadow py-4 px-4" style="max-width: 550px; width: 100%;border-radius: 1rem;">
+          <div class="text-center mb-3">
+            <h2 class="fw-bold fs-3 mt-1">Sign in to your account</h2>
+            <p class="text-muted mb-0 fs-5">Welcome Back! Please enter you details</p>
+          </div>
+          <form (ngSubmit)="onLogin()">
+            <div class="mb-2">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control bg-light" id="email" placeholder="Email" [(ngModel)]="email" name="email" required>
+            </div>
+            <div class="mb-2">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control bg-light" id="password" placeholder="Password" [(ngModel)]="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-3">Sign in</button>
+            <p class="text-center text-muted mb-0 fs-5">Dont have an account? <a href="/signup" class="text-primary text-decoration-none">Sign up</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>

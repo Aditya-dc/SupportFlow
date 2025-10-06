@@ -1,0 +1,155 @@
+<div class="d-flex vh-100 bg-light text-dark">
+  <!-- Sidebar -->
+  <aside class="bg-white border-end d-flex flex-column" style="width: 250px;">
+    <div class="d-flex align-items-center border-bottom px-3 py-3">
+      <span class="material-symbols-outlined fs-2 text-primary me-2">confirmation_number</span>
+      <h1 class="h5 mb-0 fw-bold text-primary">Ticket System</h1>
+    </div>
+
+    <nav class="flex-grow-1 px-3 py-3">
+      <a href="#" class="d-flex align-items-center gap-2 px-3 py-2 rounded text-primary bg-primary-subtle mb-2 text-decoration-none fw-semibold">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span>Tickets</span>
+      </a>
+      <a href="#" class="d-flex align-items-center gap-2 px-3 py-2 rounded text-secondary mb-2 text-decoration-none">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="d-flex align-items-center gap-2 px-3 py-2 rounded text-secondary mb-2 text-decoration-none">
+        <span class="material-symbols-outlined">bar_chart</span>
+        <span>Reports</span>
+      </a>
+      <a href="#" class="d-flex align-items-center gap-2 px-3 py-2 rounded text-secondary text-decoration-none">
+        <span class="material-symbols-outlined">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="border-top px-3 py-3">
+      <a href="#" class="d-flex align-items-center gap-2 px-3 py-2 rounded text-secondary mb-2 text-decoration-none">
+        <span class="material-symbols-outlined">help_outline</span>
+        <span>Help</span>
+      </a>
+      <a href="#" class="d-flex align-items-center gap-2 px-3 py-2 rounded text-secondary text-decoration-none">
+        <span class="material-symbols-outlined">feedback</span>
+        <span>Feedback</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-grow-1 d-flex flex-column">
+    <!-- Header -->
+    <header class="bg-white border-bottom d-flex align-items-center justify-content-between px-4 py-3">
+      <h2 class="h4 fw-bold mb-0">Tickets</h2>
+      <div class="d-flex align-items-center gap-3">
+        <div class="position-relative">
+          <span class="material-symbols-outlined position-absolute top-50 translate-middle-y ms-2 text-secondary">search</span>
+          <input type="text" class="form-control ps-5" placeholder="Search..." style="width: 250px;">
+        </div>
+        <button class="btn btn-light rounded-circle">
+          <span class="material-symbols-outlined text-secondary">notifications</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtSz66MaaUp864filBDGqEjdBCx9HoX_GOF0vkWcDmLshnqkuSedVq_By18nrrQ_cC-FGIkQ_-GTeMZIFOOhz5nKzwNEFBUxr8PQJ0o7etZhQ8u-vqiAa5KvO9HLm3iWIA9d4zHJz9ea8YFH98uuE6gDZkMyAcAVUxRf4KAW2WX14dAXWMlor10Jx7pRI3_8boSzLGCnypUQOSsuv_UbpwwkVbi6rghYmaB0U17L6crAPfpUj6ErL_udqEqUirX1VRorP-G9vOX9c"
+             alt="User Avatar" class="rounded-circle" width="40" height="40">
+      </div>
+    </header>
+
+    <!-- Main Table Section -->
+    <main class="flex-grow-1 overflow-auto p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary dropdown-toggle">Status</button>
+          <button class="btn btn-outline-secondary dropdown-toggle">Priority</button>
+          <button class="btn btn-outline-secondary dropdown-toggle">Assignee</button>
+        </div>
+        <button class="btn btn-primary d-flex align-items-center gap-1">
+          <span class="material-symbols-outlined">add</span> New Ticket
+        </button>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light text-uppercase small">
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Assigned To</th>
+                <th>Created Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#12345</td>
+                <td>Network Connectivity Issue</td>
+                <td><span class="badge bg-primary">Open</span></td>
+                <td><span class="badge bg-warning text-dark">High</span></td>
+                <td>Alex Bennett</td>
+                <td>2024-01-15</td>
+              </tr>
+              <tr>
+                <td>#12346</td>
+                <td>Software Bug in Version 2.1</td>
+                <td><span class="badge bg-info text-dark">In Progress</span></td>
+                <td><span class="badge bg-warning text-dark">Medium</span></td>
+                <td>Jordan Carter</td>
+                <td>2024-01-16</td>
+              </tr>
+              <tr>
+                <td>#12347</td>
+                <td>User Account Locked</td>
+                <td><span class="badge bg-success">Resolved</span></td>
+                <td><span class="badge bg-success">Low</span></td>
+                <td>Riley Davis</td>
+                <td>2024-01-17</td>
+              </tr>
+              <tr>
+                <td>#12348</td>
+                <td>Printer Not Working</td>
+                <td><span class="badge bg-secondary">Closed</span></td>
+                <td><span class="badge bg-danger">Urgent</span></td>
+                <td>Morgan Evans</td>
+                <td>2024-01-18</td>
+              </tr>
+              <tr>
+                <td>#12349</td>
+                <td>Email Delivery Failure</td>
+                <td><span class="badge bg-primary">Open</span></td>
+                <td><span class="badge bg-warning text-dark">Medium</span></td>
+                <td>Alex Bennett</td>
+                <td>2024-01-19</td>
+              </tr>
+              <tr>
+                <td>#12350</td>
+                <td>System Performance Slowdown</td>
+                <td><span class="badge bg-info text-dark">In Progress</span></td>
+                <td><span class="badge bg-warning text-dark">High</span></td>
+                <td>Jordan Carter</td>
+                <td>2024-01-20</td>
+              </tr>
+              <tr>
+                <td>#12351</td>
+                <td>Data Backup Error</td>
+                <td><span class="badge bg-success">Resolved</span></td>
+                <td><span class="badge bg-success">Low</span></td>
+                <td>Riley Davis</td>
+                <td>2024-01-21</td>
+              </tr>
+              <tr>
+                <td>#12352</td>
+                <td>Website Downtime</td>
+                <td><span class="badge bg-secondary">Closed</span></td>
+                <td><span class="badge bg-danger">Urgent</span></td>
+                <td>Morgan Evans</td>
+                <td>2024-01-22</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
