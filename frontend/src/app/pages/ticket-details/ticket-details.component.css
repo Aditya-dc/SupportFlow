@@ -1,0 +1,8 @@
+    body {
+    font-family: 'Inter', sans-serif;
+    }
+    .sidebar {
+    min-height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    }

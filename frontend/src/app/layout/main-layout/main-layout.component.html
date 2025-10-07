@@ -1,0 +1,64 @@
+<div class="d-flex vh-100">
+
+  <!-- Sidebar -->
+  <aside class="sidebar p-4 d-flex flex-column justify-content-between border-end" style="width:220px;">
+    <div>
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+          <span class="material-symbols-outlined text-white">support_agent</span>
+        </div>
+        <div class="d-flex flex-column">
+          <h1 class="h5 fw-bold mb-0">SupportFlow</h1>
+          <p *ngIf="username" style="font-size: 1.2rem; color: #666; margin: 0;">Hi, {{ username }}!</p>  
+        </div>
+      </div>
+
+      <nav class="nav flex-column gap-2">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">dashboard</span> Dashboard
+        </a>
+        <a routerLink="/tickets" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">confirmation_number</span> Tickets
+        </a>
+        <a routerLink="/ticketsdetails" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">bar_chart</span> Reports
+        </a>
+        <a routerLink="/settings" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">settings</span> Settings
+        </a>
+        <a routerLink="/settings" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">settings</span> Knowlegde Base
+        </a>
+        <a class="nav-link text-danger d-flex align-items-center gap-2" href="#" (click)="logout()">
+          <span class="material-symbols-outlined">logout</span> Logout
+        </a>
+      </nav>
+    </div>
+
+    <div>
+      <a class="nav-link d-flex align-items-center gap-2" href="#">
+        <span class="material-symbols-outlined">help</span> Help and Docs
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-grow-1 d-flex flex-column">
+    <!-- Header -->
+    <header class="d-flex justify-content-between align-items-center p-4 border-bottom" style="border-color:#e5e7eb;">
+      <h2 class="h4 fw-bold mb-0">{{ headerTitle }}</h2>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light rounded-circle">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtSz66MaaUp864filBDGqEjdBCx9HoX_GOF0vkWcDmLshnqkuSedVq_By18nrrQ_cC-FGIkQ_-GTeMZIFOOhz5nKzwNEFBUxr8PQJ0o7etZhQ8u-vqiAa5KvO9HLm3iWIA9d4zHJz9ea8YFH98uuE6gDZkMyAcAVUxRf4KAW2WX14dAXWMlor10Jx7pRI3_8boSzLGCnypUQOSsuv_UbpwwkVbi6rghYmaB0U17L6crAPfpUj6ErL_udqEqUirX1VRorP-G9vOX9c"
+             alt="User Avatar" class="rounded-circle" width="40px" height="40px">
+      </div>
+    </header>
+
+    <!-- Dynamic content for child routes -->
+    <main class="p-4 flex-grow-1 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
