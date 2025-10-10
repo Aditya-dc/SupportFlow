@@ -1,0 +1,53 @@
+<main class="ticket-form card shadow-sm p-5 mx-auto">
+  <h2 class="fw-semibold mb-4">Raise a New Ticket</h2>
+
+  <form>
+    <div class="mb-4">
+      <label for="title" class="form-label fw-medium">Title</label>
+      <input type="text" id="title" class="form-control custom-input" placeholder="Enter ticket title">
+    </div>
+
+    <div class="mb-4">
+      <label for="description" class="form-label fw-medium">Description</label>
+      <textarea id="description" rows="4" class="form-control custom-input" placeholder="Describe the issue"></textarea>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="priority" class="form-label fw-medium">Priority</label>
+        <select id="priority" class="form-select custom-select">
+          <option selected disabled>Select priority</option>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+          <option>Urgent</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="tags" class="form-label fw-medium">Tags</label>
+        <select id="tags" class="form-select custom-select">
+          <option selected disabled>Select tags</option>
+          <option>UI</option>
+          <option>Bug</option>
+          <option>Feature Request</option>
+          <option>Backend</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="form-label fw-medium">Attachments</label>
+      <div class="upload-box border border-dashed text-center py-5">
+        <span class="material-symbols-outlined fs-1 text-secondary mb-2 d-block">cloud_upload</span>
+        <label for="file-upload" class="text-primary fw-semibold upload-label">Upload a file</label>
+        <input id="file-upload" type="file" class="d-none" multiple>
+        <p class="mb-0 text-muted small">or drag and drop (PNG, JPG, GIF up to 10MB)</p>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-3 mt-4">
+      <a routerLink="/tickets"  type="button" class="btn btn-outline-secondary">Cancel</a>
+      <button type="submit" class="btn btn-primary">Submit Ticket</button>
+    </div>
+  </form>
+

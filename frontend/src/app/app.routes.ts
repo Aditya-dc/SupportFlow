@@ -3,10 +3,13 @@ import { Routes } from '@angular/router';
 // import { SignupComponent } from './pages/signup/signup.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
-import { AuthGuard } from './auth.guard';
-import { NoAuthGuard } from './noauth.guard';
+import { AuthGuard } from './guards/auth.guard';
+import { NoAuthGuard } from './guards/noauth.guard';
 import { TicketListComponent } from './pages/ticket-list/ticket-list.component';
 import { TicketDetailsComponent } from './pages/ticket-details/ticket-details.component';
+import { CreateTicketComponent } from './pages/create-ticket/create-ticket.component';
+import { UserManagementComponent } from './pages/user-management/user-management.component';
+import { AdminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -31,7 +34,9 @@ export const routes: Routes = [
     children: [
       { path: 'dashboard', component: DashboardComponent, data: { title: 'Dashboard' }},
       { path: 'tickets', component: TicketListComponent,data: { title: 'Tickets' } },
-      { path: 'ticketsdetails', component: TicketDetailsComponent,data: { title: 'Tickets-DETAILS' } },
+      { path: 'ticketsdetails', component: TicketDetailsComponent,data: { title: 'Ticket Details' } },
+      { path: 'tickets/create', component: CreateTicketComponent,data: { title: 'Create Ticket' } },
+      { path: 'user-management', component: UserManagementComponent,data: { title: 'User Management' }, canActivate: [AdminGuard], },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

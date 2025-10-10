@@ -1,0 +1,46 @@
+/* Card & table styling */
+.card {
+  background-color: #fff; /* light mode */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+/* Role badges */
+.badge.bg-primary {
+  background-color: #1173d4; /* Tailwind-like primary blue */
+}
+
+.badge.bg-secondary {
+  background-color: #6c757d; /* muted user badge */
+}
+
+/* Button hover for icons */
+.btn.text-secondary:hover {
+  color: #1173d4;
+}
+
+/* Dark mode */
+[data-bs-theme="dark"] .card {
+  background-color: #101922;
+  color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .table-light {
+  background-color: #1f2937;
+  color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .badge.bg-primary {
+  background-color: #1173d4;
+}
+
+[data-bs-theme="dark"] .badge.bg-secondary {
+  background-color: #4b5563;
+}
+
+[data-bs-theme="dark"] .btn.text-secondary:hover {
+  color: #3b82f6;
+}

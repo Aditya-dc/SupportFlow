@@ -6,9 +6,10 @@
           <button class="btn btn-outline-secondary dropdown-toggle">Priority</button>
           <button class="btn btn-outline-secondary dropdown-toggle">Assignee</button>
         </div>
-        <button class="btn btn-primary d-flex align-items-center gap-1">
-          <span class="material-symbols-outlined">add</span> New Ticket
-        </button>
+<a [routerLink]="['../tickets/create']" class="btn btn-primary d-flex align-items-center gap-1">
+  <span class="material-symbols-outlined">add</span> New Ticket
+</a>
+
       </div>
 
       <div class="card shadow-sm">
@@ -26,12 +27,14 @@
             </thead>
             <tbody>
               <tr>
-                <td>#12345</td>
-                <td>Network Connectivity Issue</td>
+                
+                <td><a [routerLink]="['../ticketsdetails']">#12345</a></td>
+                <td><a [routerLink]="['../ticketsdetails']">Network Connectivity Issue</a></td>
                 <td><span class="badge bg-primary">Open</span></td>
                 <td><span class="badge bg-warning text-dark">High</span></td>
                 <td>Alex Bennett</td>
                 <td>2024-01-15</td>
+              <!-- </a> -->
               </tr>
               <tr>
                 <td>#12346</td>

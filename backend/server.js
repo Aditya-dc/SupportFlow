@@ -11,7 +11,10 @@ const express = require('express');
 const cors =  require('cors');
 const db = require('./config/db');
 const authRoutes = require("./routes/authRoutes");
-
+const userRoutes = require('./routes/userRoutes');
+const ticketRoutes = require('./routes/ticketRoutes');
+// const { auth } = require('./middleware/auth.middleware');
+// const { isAdmin } = require('./middleware/rolecheck.middleware');
 const app = express();
 
 // app.use(cors());
@@ -20,6 +23,12 @@ app.use(express.json());
 
 // Routes
 app.use("/auth", authRoutes);
+
+//user routes
+app.use('/api/users', userRoutes);
+
+//Ticket routes
+app.use('/api/tickets', ticketRoutes);
 
 app.get('/api/dbtest', async (req,res)=>{
     try{

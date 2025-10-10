@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http'; // Only HttpClient needed her
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http'; // Only used in imports
-import { AuthService } from '../../auth.service';
+import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({

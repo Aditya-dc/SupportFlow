@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute, NavigationEnd, RouterModule } from '@angular/router'; // ✅ import RouterModule
+import { Router, ActivatedRoute, NavigationEnd, RouterModule } from '@angular/router'; 
 import { CommonModule } from '@angular/common';
 import { filter, map, mergeMap } from 'rxjs/operators';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [CommonModule, RouterModule], // ✅ add RouterModule here
+  imports: [CommonModule, RouterModule],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css']
 })
@@ -14,7 +15,10 @@ export class MainLayoutComponent implements OnInit {
   username = ''; 
   headerTitle = '';
 
-  constructor(private router: Router, private activatedRoute: ActivatedRoute) {}
+  constructor(
+    private router: Router, 
+    private activatedRoute: ActivatedRoute,
+    public auth: AuthService) {}
 
 ngOnInit(): void {
   // Load user info
@@ -50,5 +54,10 @@ ngOnInit(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     this.router.navigate(['/login']);
+  }
+
+  isAdmin(): boolean {
+    const user = this.auth.getCurrentUser();
+    return user.role === 'admin';
   }
 }

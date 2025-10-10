@@ -41,4 +41,11 @@ export class AuthService {
   // saveInfo(token: string) {
   //   localStorage.setItem('token', token);
   // }
+
+  getCurrentUser() {
+  // Example: decode JWT or get from localStorage
+  return JSON.parse(localStorage.getItem('user') || '{}');
+}
+
+
 }

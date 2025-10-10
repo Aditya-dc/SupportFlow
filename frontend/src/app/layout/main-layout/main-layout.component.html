@@ -23,11 +23,11 @@
         <a routerLink="/ticketsdetails" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
           <span class="material-symbols-outlined">bar_chart</span> Reports
         </a>
-        <a routerLink="/settings" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
-          <span class="material-symbols-outlined">settings</span> Settings
+        <a *ngIf="isAdmin()" routerLink="/user-management" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">settings</span> User Management
         </a>
         <a routerLink="/settings" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
-          <span class="material-symbols-outlined">settings</span> Knowlegde Base
+          <span class="material-symbols-outlined">settings</span> Settings
         </a>
         <a class="nav-link text-danger d-flex align-items-center gap-2" href="#" (click)="logout()">
           <span class="material-symbols-outlined">logout</span> Logout

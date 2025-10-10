@@ -1,0 +1,66 @@
+/* Layout / card styling */
+.ticket-form {
+  max-width: 800px;
+  border-radius: 0.75rem;
+  background-color: var(--bs-body-bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Inputs & selects */
+.custom-input,
+.custom-select {
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.custom-input:focus,
+.custom-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+/* Upload box styling */
+.upload-box {
+  border: 2px dashed #d1d5db;
+  border-radius: 0.75rem;
+  background-color: #f9fafb;
+  color: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+  background-color: #f3f4f6;
+  border-color: #3b82f6;
+}
+
+.upload-label {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Headings & fonts */
+.ticket-form h2 {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Dark mode (Bootstrap 5.3 compatible) */
+[data-bs-theme="dark"] .ticket-form {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+[data-bs-theme="dark"] .custom-input,
+[data-bs-theme="dark"] .custom-select {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+[data-bs-theme="dark"] .upload-box {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #9ca3af;
+}

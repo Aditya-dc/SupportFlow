@@ -21,3 +21,38 @@ exports.findUserByEmail = async (email) => {
         throw error;
     }
 };
+
+// Fetching all the users
+exports.alluser = async () =>{
+    const sql = "SELECT name, email, role From users";
+    try{
+         const [rows] = await db.execute(sql);
+        return rows;
+    } catch (error) {
+        throw error;
+    }
+    
+};
+
+//Delete user
+exports.deleteUserByEmail = async (email) =>{
+    const sql = "Delete From users WHERE email =?";
+    try{
+          await db.execute(sql, [email]);
+    
+    } catch (error) {
+        throw error;
+    }
+    
+};
+
+exports.updateRoleofUser = async (email,role) =>{
+    const sql = "UPDATE users SET role = ? WHERE email = ?";
+    try{
+          await db.execute(sql, [role, email]);
+    
+    } catch (error) {
+        throw error;
+    }
+    
+};
