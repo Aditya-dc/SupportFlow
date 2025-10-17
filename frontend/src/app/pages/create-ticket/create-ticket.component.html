@@ -1,29 +1,29 @@
 <main class="ticket-form card shadow-sm p-5 mx-auto">
   <h2 class="fw-semibold mb-4">Raise a New Ticket</h2>
 
-  <form>
+  <form (ngSubmit)="onSubmit()">
     <div class="mb-4">
       <label for="title" class="form-label fw-medium">Title</label>
-      <input type="text" id="title" class="form-control custom-input" placeholder="Enter ticket title">
+      <input type="text"[(ngModel)]="title" name="title" id="title" class="form-control custom-input" placeholder="Title">
     </div>
 
     <div class="mb-4">
       <label for="description" class="form-label fw-medium">Description</label>
-      <textarea id="description" rows="4" class="form-control custom-input" placeholder="Describe the issue"></textarea>
+      <textarea id="description" [(ngModel)]="description" name="description" rows="4" class="form-control custom-input" placeholder="Describe the issue"></textarea>
     </div>
 
     <div class="row g-3">
       <div class="col-md-6">
         <label for="priority" class="form-label fw-medium">Priority</label>
-        <select id="priority" class="form-select custom-select">
+        <select [(ngModel)]="priority" name="priority" id="priority" class="form-select custom-select">
           <option selected disabled>Select priority</option>
           <option>Low</option>
           <option>Medium</option>
           <option>High</option>
-          <option>Urgent</option>
+          <option>Critical</option>
         </select>
       </div>
-      <div class="col-md-6">
+      <!-- <div class="col-md-6">
         <label for="tags" class="form-label fw-medium">Tags</label>
         <select id="tags" class="form-select custom-select">
           <option selected disabled>Select tags</option>
@@ -32,7 +32,7 @@
           <option>Feature Request</option>
           <option>Backend</option>
         </select>
-      </div>
+      </div> -->
     </div>
 
     <div class="mt-4">
@@ -40,9 +40,12 @@
       <div class="upload-box border border-dashed text-center py-5">
         <span class="material-symbols-outlined fs-1 text-secondary mb-2 d-block">cloud_upload</span>
         <label for="file-upload" class="text-primary fw-semibold upload-label">Upload a file</label>
-        <input id="file-upload" type="file" class="d-none" multiple>
-        <p class="mb-0 text-muted small">or drag and drop (PNG, JPG, GIF up to 10MB)</p>
+        <input id="file-upload" type="file" class="d-none" multiple (change)="onFileSelected($event)" name="attachments" >
+        <p class="mb-0 text-muted small">or drag and drop (PNG, JPG, JPEG up to 10MB)</p>
       </div>
+      <ul class="mt-2 small text-secondary" *ngIf="attachments.length > 0">
+    <li *ngFor="let file of attachments">{{ file.name }}</li>
+  </ul>
     </div>
 
     <div class="d-flex justify-content-end gap-3 mt-4">

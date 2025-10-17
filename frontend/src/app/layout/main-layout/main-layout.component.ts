@@ -13,6 +13,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class MainLayoutComponent implements OnInit {
   username = ''; 
+  role= '';
   headerTitle = '';
 
   constructor(
@@ -26,6 +27,7 @@ ngOnInit(): void {
   if (userStr) {
     const user = JSON.parse(userStr);
     this.username = user.name || '';
+    this.role = user.role || '';
   }
 
   // --- 1. Set title on page load via snapshot
@@ -59,5 +61,9 @@ ngOnInit(): void {
   isAdmin(): boolean {
     const user = this.auth.getCurrentUser();
     return user.role === 'admin';
+  }
+  notAdmin(): boolean {
+    const user = this.auth.getCurrentUser();
+    return user.role !== 'admin';
   }
 }

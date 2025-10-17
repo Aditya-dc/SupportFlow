@@ -2,12 +2,13 @@ const express = require('express');
 const router = express.Router();
 const ticketController = require('../controllers/TicketController');
 const { auth } = require('../middleware/auth.middleware'); 
+const { isAdmin } = require('../middleware/rolecheck.middleware');
 const multer = require('multer');
 const path = require('path');
 
 // Multer setup for file uploads 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, 'uploads/tickets/'),
+  destination: (req, file, cb) => cb(null, 'backend/uploads/tickets/'),
   filename: (req, file, cb) => cb(null, Date.now() + '-' + file.originalname)
 });
 
@@ -18,7 +19,7 @@ const fileFilter = (req, file, cb) => {
   const mime = file.mimetype;
 
   if (allowedTypes.test(ext) && allowedTypes.test(mime)) {
-    cb(null, true); // ✅ Accept file
+    cb(null, true); 
   } else {
     cb(new Error('Only image files (jpg, jpeg, png) are allowed!'));
   }
@@ -28,23 +29,33 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 } // 5MB max
+  limits: { fileSize: 10 * 1024 * 1024 } // 5MB max
 });
 // Create a new ticket
 router.post('/create', upload.single('image'), auth, ticketController.createTicketController);
 
-// // Get all tickets
-// router.get('/', auth, ticketController.getAllTicketsController);
+// Get all tickets
+router.get('/', auth, ticketController.getAllTickets);
 
-// // Get ticket by ID
-// router.get('/:id', auth, ticketController.getTicketByIdController);
+// Get unassigned tickets
+router.get('/unassigned', auth, isAdmin, ticketController.getUnassignedTickets);
 
-// // ----------------- Ticket Assignment Routes -----------------
+//get stats
+router.get('/stats', auth, ticketController.getTicketStatsController);
+// Get assigned tickets for user
+router.get('/:id/assigned', auth, ticketController.getAssignedTicketsForUser);
 
-// // Assign ticket to a user
-// router.post('/:id/assign', auth, ticketController.assignTicketController);
+// // Get ticket by ID 
+router.get('/:id', auth, ticketController.getTicketById);
 
-// // Get assignments for a ticket
-// router.get('/:id/assignments', auth, ticketController.getAssignmentsController);
+//Updare ticket status
+router.patch('/:id/updatestatus', auth, ticketController.updateStatusController);
+
+// ----------------- Ticket Assignment Routes -----------------
+
+// Assign ticket to a user
+router.post('/:id/assign', auth, isAdmin, ticketController.assignTicketController);
+
+
 
 module.exports = router;

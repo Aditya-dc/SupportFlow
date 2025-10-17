@@ -24,7 +24,7 @@ exports.findUserByEmail = async (email) => {
 
 // Fetching all the users
 exports.alluser = async () =>{
-    const sql = "SELECT name, email, role From users";
+    const sql = "SELECT id, name, email, role From users";
     try{
          const [rows] = await db.execute(sql);
         return rows;

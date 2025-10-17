@@ -1,0 +1,62 @@
+    <!-- Main Table Section -->
+    <main class="flex-grow-1 overflow-auto p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary dropdown-toggle">Status</button>
+          <button class="btn btn-outline-secondary dropdown-toggle">Priority</button>
+          <button class="btn btn-outline-secondary dropdown-toggle">Assignee</button>
+        </div> -->
+
+
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light text-uppercase small">
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Created By</th>
+                <th>Created Date</th>
+                <th>Assigned By</th>
+                <th>Assigned Date</th>
+              </tr>
+            </thead>
+            <tbody>
+  <tr *ngFor="let ticket of tickets" (click)="goToTicket(ticket.id)" style="cursor: pointer;">
+    <td>#{{ ticket.id }}</td>
+    <td>{{ ticket.title }}</td>
+    <td>
+      <span class="badge"
+            [ngClass]="{
+              'bg-primary': ticket.status === 'Open',
+              'bg-info text-dark': ticket.status === 'In Progress',
+              'bg-success': ticket.status === 'Resolved',
+              'bg-secondary': ticket.status === 'Closed'
+            }">
+        {{ ticket.status }}
+      </span>
+    </td>
+    <td>
+      <span class="badge"
+            [ngClass]="{
+              'bg-warning text-dark': ticket.priority === 'High' || ticket.priority === 'Medium',
+              'bg-success': ticket.priority === 'Low',
+              'bg-danger': ticket.priority === 'Urgent'
+            }">
+        {{ ticket.priority }}
+      </span>
+    </td>
+    <td>{{ ticket.created_by }}</td>
+    <td>{{ ticket.created_at }}</td>
+    <td>{{ ticket.assigned_by_name }}</td>
+    <td>{{ ticket.assigned_at }}</td>
+  </tr>
+</tbody>
+
+          </table>
+        </div>
+      </div>

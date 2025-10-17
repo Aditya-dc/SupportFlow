@@ -13,6 +13,7 @@ const db = require('./config/db');
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require('./routes/userRoutes');
 const ticketRoutes = require('./routes/ticketRoutes');
+const commentsRoutes = require('./routes/commentRoutes');
 // const { auth } = require('./middleware/auth.middleware');
 // const { isAdmin } = require('./middleware/rolecheck.middleware');
 const app = express();
@@ -29,6 +30,13 @@ app.use('/api/users', userRoutes);
 
 //Ticket routes
 app.use('/api/tickets', ticketRoutes);
+
+//coment routes
+app.use('/api/comments', commentsRoutes);
+
+
+//eposing uploads folder to frontend
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/api/dbtest', async (req,res)=>{
     try{

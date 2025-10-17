@@ -2,13 +2,51 @@
     <main class="flex-grow-1 overflow-auto p-4">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <div class="d-flex gap-2">
-          <button class="btn btn-outline-secondary dropdown-toggle">Status</button>
-          <button class="btn btn-outline-secondary dropdown-toggle">Priority</button>
-          <button class="btn btn-outline-secondary dropdown-toggle">Assignee</button>
-        </div>
-<a [routerLink]="['../tickets/create']" class="btn btn-primary d-flex align-items-center gap-1">
+  <!-- Status Filter -->
+  <div class="dropdown">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+      {{ selectedStatus || 'Status' }}
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" (click)="selectedStatus=''; filterTickets()">All</a></li>
+      <li><a class="dropdown-item" (click)="selectedStatus='Open'; filterTickets()">Open</a></li>
+      <li><a class="dropdown-item" (click)="selectedStatus='In Progress'; filterTickets()">In Progress</a></li>
+      <li><a class="dropdown-item" (click)="selectedStatus='Resolved'; filterTickets()">Resolved</a></li>
+      <li><a class="dropdown-item" (click)="selectedStatus='Closed'; filterTickets()">Closed</a></li>
+    </ul>
+  </div>
+
+  <!-- Priority Filter -->
+  <div class="dropdown">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+      {{ selectedPriority || 'Priority' }}
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" (click)="selectedPriority=''; filterTickets()">All</a></li>
+      <li><a class="dropdown-item" (click)="selectedPriority='Low'; filterTickets()">Low</a></li>
+      <li><a class="dropdown-item" (click)="selectedPriority='Medium'; filterTickets()">Medium</a></li>
+      <li><a class="dropdown-item" (click)="selectedPriority='High'; filterTickets()">High</a></li>
+      <!-- <li><a class="dropdown-item" (click)="selectedPriority='Urgent'; filterTickets()">Critical</a></li> -->
+    </ul>
+  </div>
+
+  <!-- Assignee Filter -->
+  <div class="dropdown">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+      {{ selectedAssignee || 'Assignee' }}
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" (click)="selectedAssignee=''; filterTickets()">All</a></li>
+      <li *ngFor="let assignee of assignees">
+        <a class="dropdown-item" (click)="selectedAssignee=assignee.name; filterTickets()">{{ assignee.name }}</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<button *ngIf=isUser() (click)="createTicket()" class="btn btn-primary d-flex align-items-center gap-1">
   <span class="material-symbols-outlined">add</span> New Ticket
-</a>
+</button>
 
       </div>
 
@@ -26,73 +64,35 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                
-                <td><a [routerLink]="['../ticketsdetails']">#12345</a></td>
-                <td><a [routerLink]="['../ticketsdetails']">Network Connectivity Issue</a></td>
-                <td><span class="badge bg-primary">Open</span></td>
-                <td><span class="badge bg-warning text-dark">High</span></td>
-                <td>Alex Bennett</td>
-                <td>2024-01-15</td>
-              <!-- </a> -->
-              </tr>
-              <tr>
-                <td>#12346</td>
-                <td>Software Bug in Version 2.1</td>
-                <td><span class="badge bg-info text-dark">In Progress</span></td>
-                <td><span class="badge bg-warning text-dark">Medium</span></td>
-                <td>Jordan Carter</td>
-                <td>2024-01-16</td>
-              </tr>
-              <tr>
-                <td>#12347</td>
-                <td>User Account Locked</td>
-                <td><span class="badge bg-success">Resolved</span></td>
-                <td><span class="badge bg-success">Low</span></td>
-                <td>Riley Davis</td>
-                <td>2024-01-17</td>
-              </tr>
-              <tr>
-                <td>#12348</td>
-                <td>Printer Not Working</td>
-                <td><span class="badge bg-secondary">Closed</span></td>
-                <td><span class="badge bg-danger">Urgent</span></td>
-                <td>Morgan Evans</td>
-                <td>2024-01-18</td>
-              </tr>
-              <tr>
-                <td>#12349</td>
-                <td>Email Delivery Failure</td>
-                <td><span class="badge bg-primary">Open</span></td>
-                <td><span class="badge bg-warning text-dark">Medium</span></td>
-                <td>Alex Bennett</td>
-                <td>2024-01-19</td>
-              </tr>
-              <tr>
-                <td>#12350</td>
-                <td>System Performance Slowdown</td>
-                <td><span class="badge bg-info text-dark">In Progress</span></td>
-                <td><span class="badge bg-warning text-dark">High</span></td>
-                <td>Jordan Carter</td>
-                <td>2024-01-20</td>
-              </tr>
-              <tr>
-                <td>#12351</td>
-                <td>Data Backup Error</td>
-                <td><span class="badge bg-success">Resolved</span></td>
-                <td><span class="badge bg-success">Low</span></td>
-                <td>Riley Davis</td>
-                <td>2024-01-21</td>
-              </tr>
-              <tr>
-                <td>#12352</td>
-                <td>Website Downtime</td>
-                <td><span class="badge bg-secondary">Closed</span></td>
-                <td><span class="badge bg-danger">Urgent</span></td>
-                <td>Morgan Evans</td>
-                <td>2024-01-22</td>
-              </tr>
-            </tbody>
+  <tr *ngFor="let ticket of tickets" (click)="goToTicket(ticket.id)" style="cursor: pointer;">
+    <td>#{{ ticket.id }}</td>
+    <td>{{ ticket.title }}</td>
+    <td>
+      <span class="badge"
+            [ngClass]="{
+              'bg-primary': ticket.status === 'Open',
+              'bg-info text-dark': ticket.status === 'In Progress',
+              'bg-success': ticket.status === 'Resolved',
+              'bg-secondary': ticket.status === 'Closed'
+            }">
+        {{ ticket.status }}
+      </span>
+    </td>
+    <td>
+      <span class="badge"
+            [ngClass]="{
+              'bg-warning text-dark': ticket.priority === 'High' || ticket.priority === 'Medium',
+              'bg-success': ticket.priority === 'Low',
+              'bg-danger': ticket.priority === 'Urgent'
+            }">
+        {{ ticket.priority }}
+      </span>
+    </td>
+    <td>{{ ticket.assigned_to_name }}</td>
+    <td>{{ ticket.created_at }}</td>
+  </tr>
+</tbody>
+
           </table>
         </div>
       </div>

@@ -1,67 +1,55 @@
-
-    <!-- Main -->
-    <main class="p-4 flex-grow-1 overflow-auto">
-      <div class="row g-4 mb-4">
-        <div class="col-12 col-md-6 col-xl-3">
-          <div class="card card-custom p-3 shadow-sm">
-            <h6 class="text-muted">Total Tickets</h6>
-            <p class="h2 fw-bold mb-0">1,250</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-3">
-          <div class="card card-custom p-3 shadow-sm">
-            <h6 class="text-muted">Open Tickets</h6>
-            <p class="h2 fw-bold text-danger mb-0">350</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-3">
-          <div class="card card-custom p-3 shadow-sm">
-            <h6 class="text-muted">In Progress</h6>
-            <p class="h2 fw-bold text-warning mb-0">400</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-3">
-          <div class="card card-custom p-3 shadow-sm">
-            <h6 class="text-muted">Closed Tickets</h6>
-            <p class="h2 fw-bold text-success mb-0">500</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tickets by Status -->
+<main class="p-4 flex-grow-1 overflow-auto">
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-md-6 col-xl-3" *ngFor="let status of ['Total', 'Open', 'In Progress', 'Closed']">
       <div class="card card-custom p-3 shadow-sm">
-        <h5 class="mb-3">Tickets by Status</h5>
+        <h6 class="text-muted">{{ status }} Tickets</h6>
+        <p class="h2 fw-bold mb-0" [ngClass]="{
+          'text-danger': status==='Open',
+          'text-warning': status==='In Progress',
+          'text-success': status==='Closed'
+        }">
+          {{
+            status === 'Total' ? tickets.total :
+            status === 'Open' ? tickets.open :
+            status === 'In Progress' ? tickets.inProgress :
+            tickets.closed
+          }}
+        </p>
+      </div>
+    </div>
+  </div>
 
-        <div class="mb-3">
-          <div class="d-flex justify-content-between mb-1">
-            <span>Open</span>
-            <span>350 / 1250</span>
-          </div>
-          <div class="progress" style="height:10px;">
-            <div class="progress-bar bg-danger" role="progressbar" style="width:28%"></div>
-          </div>
-        </div>
+  <!-- Tickets by Status -->
+  <div class="card card-custom p-3 shadow-sm">
+    <h5 class="mb-3">Tickets by Status</h5>
 
-        <div class="mb-3">
-          <div class="d-flex justify-content-between mb-1">
-            <span>In Progress</span>
-            <span>400 / 1250</span>
-          </div>
-          <div class="progress" style="height:10px;">
-            <div class="progress-bar bg-warning" role="progressbar" style="width:32%"></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="d-flex justify-content-between mb-1">
-            <span>Closed</span>
-            <span>500 / 1250</span>
-          </div>
-          <div class="progress" style="height:10px;">
-            <div class="progress-bar bg-success" role="progressbar" style="width:40%"></div>
-          </div>
+    <div *ngFor="let status of ['Open', 'In Progress', 'Closed']" class="mb-3">
+      <div class="d-flex justify-content-between mb-1">
+        <span>{{ status }}</span>
+        <span>
+          {{
+            status === 'Open' ? tickets.open :
+            status === 'In Progress' ? tickets.inProgress :
+            tickets.closed
+          }}
+          / {{ tickets.total }}
+        </span>
+      </div>
+      <div class="progress" style="height:10px;">
+        <div class="progress-bar"
+             [ngClass]="{
+               'bg-danger': status==='Open',
+               'bg-warning': status==='In Progress',
+               'bg-success': status==='Closed'
+             }"
+             role="progressbar"
+             [style.width.%]="
+               status === 'Open' ? getPercentage(tickets.open) :
+               status === 'In Progress' ? getPercentage(tickets.inProgress) :
+               getPercentage(tickets.closed)
+             ">
         </div>
       </div>
-
-    </main>
-
+    </div>
+  </div>
+</main>

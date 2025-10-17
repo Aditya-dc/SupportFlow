@@ -8,8 +8,21 @@
           <span class="material-symbols-outlined text-white">support_agent</span>
         </div>
         <div class="d-flex flex-column">
-          <h1 class="h5 fw-bold mb-0">SupportFlow</h1>
-          <p *ngIf="username" style="font-size: 1.2rem; color: #666; margin: 0;">Hi, {{ username }}!</p>  
+          <h1 class="h5 fw-bold mb-0 pt-2">SupportFlow</h1>
+           <div *ngIf="username" class="d-flex flex-column">
+      <span style="font-size: 1.2rem; color: #666; margin: 0;">Hi, {{ username }}!</span>
+      <span 
+        class="badge align-self-start mt-1 px-3 py-1 rounded-pill fw-medium"
+        [ngClass]="{
+          'bg-success-subtle text-success-emphasis border border-success-subtle': role === 'admin',
+          'bg-info-subtle text-info-emphasis border border-info-subtle': role === 'user',
+          'bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle': role === 'readonly'
+        }"
+        style="font-size: 0.75rem;"
+      >
+        {{ role | titlecase }}
+      </span>
+    </div>
         </div>
       </div>
 
@@ -17,18 +30,24 @@
         <a routerLink="/dashboard" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
           <span class="material-symbols-outlined">dashboard</span> Dashboard
         </a>
-        <a routerLink="/tickets" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
-          <span class="material-symbols-outlined">confirmation_number</span> Tickets
+        <a routerLink="/tickets" *ngIf="notAdmin()" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">confirmation_number</span> My Tickets
         </a>
-        <a routerLink="/ticketsdetails" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
-          <span class="material-symbols-outlined">bar_chart</span> Reports
+        <a *ngIf="isAdmin()" routerLink="/tickets" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">confirmation_number</span> All Tickets
+        </a>
+        <a routerLink="/tickets/assigned"  routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">pending_actions</span> Assigned Tickets
         </a>
         <a *ngIf="isAdmin()" routerLink="/user-management" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
-          <span class="material-symbols-outlined">settings</span> User Management
+          <span class="material-symbols-outlined">manage_accounts</span> User Management
         </a>
-        <a routerLink="/settings" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+        <a *ngIf="isAdmin()" routerLink="/ticket-management" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">assignment</span> Ticket Management
+        </a>
+        <!-- <a routerLink="/settings" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
           <span class="material-symbols-outlined">settings</span> Settings
-        </a>
+        </a> -->
         <a class="nav-link text-danger d-flex align-items-center gap-2" href="#" (click)="logout()">
           <span class="material-symbols-outlined">logout</span> Logout
         </a>
